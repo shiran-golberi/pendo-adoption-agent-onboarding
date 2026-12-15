@@ -1,0 +1,359 @@
+/* =================================================================
+   Prism — Pendo Design System
+   Base tokens and semantic CSS variables.
+   Source of truth: Figma file "🌈 Prism.fig" (Colors & Typography pages).
+   ================================================================= */
+
+/* Self-hosted brand fonts. Files live in ./fonts/ */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 100; font-display: swap; src: url("fonts/Inter-Thin_4006299084.ttf") format("truetype"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 200; font-display: swap; src: url("fonts/Inter-ExtraLight_620176443.ttf") format("truetype"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 300; font-display: swap; src: url("fonts/Inter-Light_2797819442.ttf") format("truetype"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/Inter-Regular_1440713998.ttf") format("truetype"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/Inter-Medium_3166548892.ttf") format("truetype"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/Inter-SemiBold_3901847116.ttf") format("truetype"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/Inter-Bold_537385146.ttf") format("truetype"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 800; font-display: swap; src: url("fonts/Inter-ExtraBold_4030709955.ttf") format("truetype"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 900; font-display: swap; src: url("fonts/Inter-Black_3087617559.ttf") format("truetype"); }
+
+@font-face { font-family: "Sora"; font-style: normal; font-weight: 100; font-display: swap; src: url("fonts/Sora-Thin_4165544798.ttf") format("truetype"); }
+@font-face { font-family: "Sora"; font-style: normal; font-weight: 200; font-display: swap; src: url("fonts/Sora-ExtraLight_4008076237.ttf") format("truetype"); }
+@font-face { font-family: "Sora"; font-style: normal; font-weight: 300; font-display: swap; src: url("fonts/Sora-Light_1167769796.ttf") format("truetype"); }
+@font-face { font-family: "Sora"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/Sora-Regular_2322389408.ttf") format("truetype"); }
+@font-face { font-family: "Sora"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/Sora-Medium_2787303214.ttf") format("truetype"); }
+@font-face { font-family: "Sora"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/Sora-SemiBold_3037647838.ttf") format("truetype"); }
+@font-face { font-family: "Sora"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/Sora-Bold_2278548044.ttf") format("truetype"); }
+@font-face { font-family: "Sora"; font-style: normal; font-weight: 800; font-display: swap; src: url("fonts/Sora-ExtraBold_2899816277.ttf") format("truetype"); }
+
+:root {
+  /* ---------------------------------------------------------------
+     TYPEFACES
+     Sora  - Display font. Headlines, page headers.
+     Inter - Workhorse font. UI, body copy, data.
+     Monaco/Roboto Mono - tokens, code.
+  --------------------------------------------------------------- */
+  --font-display: "Sora", "Segoe UI", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Monaco", "Roboto Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* ---------------------------------------------------------------
+     BRAND
+  --------------------------------------------------------------- */
+  --brand-pank:        #ff4876;   /* "Pank" — Pendo's signature pink */
+  --brand-blurple:     #4546e0;   /* Brand blurple */
+  --brand-blurple-90:  #4546e0;
+  --brand-purple-deep: #17044a;   /* Deep brand purple (used on dark) */
+  --brand-off-black:   #060119;   /* Near-black foreground */
+  --brand-mid-gray:    #c6c1db;   /* Muted lavender-gray */
+  --brand-light:       #f8f8f9;
+
+  /* ---------------------------------------------------------------
+     PLATFORM CORE — Grays
+     (gray-0 is the canvas; gray-100 is the deepest foreground)
+  --------------------------------------------------------------- */
+  --gray-0:   #ffffff;
+  --gray-5:   #f8f8f9;
+  --gray-10:  #f4f4f7;
+  --gray-20:  #eaecf1;
+  --gray-30:  #dadce5;
+  --gray-40:  #babcc5;
+  --gray-50:  #9a9ca5;
+  --gray-60:  #898993;  /* 0x595961 family */
+  --gray-70:  #6a6c75;
+  --gray-80:  #4a4c55;
+  --gray-90:  #3a3c45;
+  --gray-95:  #2a2c35;
+  --gray-100: #1c1d23;
+
+  /* ---------------------------------------------------------------
+     PLATFORM CORE — Pink (Pank)
+  --------------------------------------------------------------- */
+  --pink-10:  #fffcfd;
+  --pink-20:  #ffe7ec;
+  --pink-30:  #ffcad5;
+  --pink-40:  #ffabbd;
+  --pink-50:  #ff8aa3;
+  --pink-60:  #ff6c8d;
+  --pink-70:  #ff8294;   /* primary-lift */
+  --pink-80:  #ff4876;   /* brand-pank */
+  --pink-90:  #d82a58;
+  --pink-100: #9b1740;
+
+  /* ---------------------------------------------------------------
+     PLATFORM CORE — Teal (primary action color in product)
+  --------------------------------------------------------------- */
+  --teal-5:   #ebfafd;
+  --teal-10:  #d5f3f9;
+  --teal-20:  #a9e0ea;
+  --teal-30:  #7bcbdc;
+  --teal-40:  #52b4c9;
+  --teal-50:  #2f9db3;
+  --teal-60:  #228ea3;
+  --teal-70:  #1a7f93;   /* PRIMARY */
+  --teal-80:  #135a71;
+  --teal-90:  #0d3f50;
+  --teal-100: #06242e;
+
+  /* ---------------------------------------------------------------
+     PLATFORM EXTENDED — accent hues
+  --------------------------------------------------------------- */
+  --blue-5:   #f1fbfe;
+  --blue-70:  #028cc2;
+
+  --green-5:  #f3fcf7;
+  --green-70: #00aa62;
+  --green-success: #009855;
+
+  --yellow-5:  #fffdfa;
+  --yellow-70: #dba211;
+
+  --orange-10: #fff8f1;
+  --orange-70: #f05b00;
+  --orange-80: #dd4600;
+
+  --red-5:   #fffafa;
+  --red-70:  #ce0000;
+
+  --purple-10: #f1e7fc;
+  --purple-70: #7423e2;
+  --purple-bright: #9440ee;
+
+  --magenta-5:  #fff0fe;
+  --magenta-70: #d035c1;
+
+  /* ---------------------------------------------------------------
+     DATA VIZ (categorical, in canonical order)
+  --------------------------------------------------------------- */
+  --dv-1: #1f4bbc;  /* deep blue */
+  --dv-2: #6825d1;  /* purple */
+  --dv-3: #2c8aa8;  /* teal */
+  --dv-4: #d77a0a;  /* amber */
+  --dv-5: #00aa62;  /* green */
+  --dv-6: #d035c1;  /* magenta */
+  --dv-7: #4570e0;  /* bright blue */
+  --dv-8: #dd4600;  /* orange */
+  --dv-9: #791e77;  /* plum */
+  --dv-10:#135a71;  /* deep teal */
+
+  /* Pastel tints for chart fills */
+  --dv-tint-1: #a2b7f0;
+  --dv-tint-2: #cfb5f9;
+  --dv-tint-3: #b3e6f6;
+  --dv-tint-4: #ffddb3;
+  --dv-tint-5: #bfdec6;
+  --dv-tint-6: #f1f0f5;
+
+  /* ---------------------------------------------------------------
+     SEMANTIC — text / surface / border
+  --------------------------------------------------------------- */
+  --fg:          var(--gray-95);        /* primary text */
+  --fg-muted:    var(--gray-70);        /* secondary text */
+  --fg-subtle:   var(--gray-60);        /* tertiary / meta */
+  --fg-disabled: var(--gray-40);
+  --fg-inverse:  #ffffff;
+  --fg-brand:    var(--teal-70);
+  --fg-link:     var(--teal-70);        /* Inter 14px semibold */
+
+  --bg:          var(--gray-0);         /* page surface (light mode) */
+  --bg-subtle:   var(--gray-5);
+  --bg-muted:    var(--gray-10);
+  --bg-emphasis: var(--gray-20);
+  --bg-dark:     #22232b;               /* dark-mode surface (guide/tag designer) */
+  --bg-header:   #2a2c35;               /* nav shell */
+
+  --border:         var(--gray-30);
+  --border-subtle:  var(--gray-20);
+  --border-strong:  var(--gray-40);
+  --border-focus:   var(--teal-70);
+
+  /* ---------------------------------------------------------------
+     SEMANTIC — status
+  --------------------------------------------------------------- */
+  --status-success:      var(--green-success);
+  --status-success-bg:   var(--green-5);
+  --status-warning:      var(--yellow-70);
+  --status-warning-bg:   var(--yellow-5);
+  --status-danger:       var(--red-70);
+  --status-danger-bg:    var(--red-5);
+  --status-info:         var(--blue-70);
+  --status-info-bg:      var(--blue-5);
+
+  /* ---------------------------------------------------------------
+     SHADOW / ELEVATION
+     Prism uses soft shadows with purple undertone on light mode.
+  --------------------------------------------------------------- */
+  --shadow-light-mode: 0 1px 2px rgba(6, 1, 25, 0.05);
+  --shadow-xs: 0 1px 2px rgba(23, 4, 74, 0.06);
+  --shadow-sm: 0 1px 3px rgba(23, 4, 74, 0.08), 0 1px 2px rgba(23, 4, 74, 0.04);
+  --shadow-md: 0 4px 10px rgba(23, 4, 74, 0.08), 0 2px 4px rgba(23, 4, 74, 0.04);
+  --shadow-lg: 0 10px 24px rgba(23, 4, 74, 0.10), 0 4px 8px rgba(23, 4, 74, 0.05);
+  --shadow-xl: 0 20px 40px rgba(23, 4, 74, 0.14), 0 8px 16px rgba(23, 4, 74, 0.06);
+  --shadow-focus-ring: 0 0 0 3px rgba(26, 127, 147, 0.25);
+  --shadow-focus-ring-pink: 0 0 0 3px rgba(255, 72, 118, 0.25);
+
+  /* Dark-mode drop-shadow token */
+  --shadow-dark-mode: 0 2px 8px rgba(0, 0, 0, 0.35);
+
+  /* ---------------------------------------------------------------
+     RADII
+     Prism is restrained with radii — 3px on buttons, 4px on inputs/cards.
+     12-15px reserved for hero containers.
+  --------------------------------------------------------------- */
+  --radius-xs: 2px;
+  --radius-sm: 3px;   /* buttons */
+  --radius-md: 4px;   /* inputs, cards */
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-pill: 999px;
+
+  /* ---------------------------------------------------------------
+     SPACING (8px base with half-step at 4)
+  --------------------------------------------------------------- */
+  --space-0:  0;
+  --space-1:  2px;
+  --space-2:  4px;
+  --space-3:  8px;
+  --space-4:  12px;
+  --space-5:  16px;
+  --space-6:  24px;
+  --space-7:  32px;
+  --space-8:  40px;
+  --space-9:  48px;
+  --space-10: 64px;
+  --space-11: 80px;
+
+  /* ---------------------------------------------------------------
+     MODULAR TYPE SCALE
+     Base 16px, ratio 1.125 (major second — per Prism Type Scale page).
+     Sizes calculated and rounded for the Figma values.
+  --------------------------------------------------------------- */
+  --fs-50:  11.378px;   /* 16 / 1.125^3 */
+  --fs-75:  12.642px;   /* 16 / 1.125^2 caption */
+  --fs-100: 14.222px;   /* body small, button text */
+  --fs-200: 16px;       /* body */
+  --fs-300: 18px;       /* h6 / lead */
+  --fs-400: 20.25px;    /* h5 */
+  --fs-500: 22.781px;   /* h4 */
+  --fs-600: 25.629px;   /* h3 */
+  --fs-700: 28.833px;   /* h2 */
+  --fs-800: 32.437px;   /* h1 */
+  --fs-900: 36.492px;   /* display */
+  --fs-display: 88px;   /* hero */
+
+  /* Line heights */
+  --lh-tight: 1.2; /* @kind other */
+  --lh-snug:  1.35; /* @kind other */
+  --lh-body:  1.5; /* @kind other */
+
+  /* Weights */
+  --fw-regular:  400; /* @kind other */
+  --fw-medium:   500; /* @kind other */
+  --fw-semibold: 600; /* @kind other */
+  --fw-bold:     700; /* @kind other */
+}
+
+/* ------------------------------------------------------------------
+   Base element styles
+------------------------------------------------------------------ */
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-200);
+  line-height: var(--lh-body);
+  color: var(--fg);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, .h1 {
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-800);
+  line-height: var(--lh-snug);
+  letter-spacing: -0.01em;
+  margin: 0;
+  color: var(--fg);
+}
+
+h2, .h2 {
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-700);
+  line-height: var(--lh-snug);
+  margin: 0;
+  color: var(--fg);
+}
+
+h3, .h3 {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-600);
+  line-height: var(--lh-snug);
+  margin: 0;
+  color: var(--fg);
+}
+
+h4, .h4 {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-500);
+  line-height: var(--lh-snug);
+  margin: 0;
+}
+
+h5, .h5 {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-400);
+  line-height: var(--lh-snug);
+  margin: 0;
+}
+
+h6, .h6 {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-300);
+  line-height: var(--lh-snug);
+  margin: 0;
+}
+
+p, .p {
+  font-family: var(--font-sans);
+  font-size: var(--fs-200);
+  line-height: var(--lh-body);
+  color: var(--fg);
+  margin: 0 0 1em 0;
+}
+
+small, .small, .caption {
+  font-size: var(--fs-75);
+  color: var(--fg-muted);
+  line-height: var(--lh-body);
+}
+
+a, .link {
+  color: var(--fg-link);
+  text-decoration: none;
+  font-weight: var(--fw-semibold);
+}
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+code, .code, .token {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  color: var(--brand-blurple);
+  background: var(--gray-10);
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: var(--space-6) 0;
+}

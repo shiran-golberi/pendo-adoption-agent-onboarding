@@ -1,0 +1,22 @@
+@import url("../colors_and_type.css");
+
+html, body {
+  background: transparent;
+}
+body {
+  padding: 18px 20px;
+  box-sizing: border-box;
+}
+.row { display: flex; gap: 8px; align-items: flex-start; }
+.stack { display: flex; flex-direction: column; gap: 6px; }
+.label { font-size: 11px; color: var(--fg-muted); letter-spacing: 0.02em; font-weight: 600; }
+.mono { font-family: var(--font-mono); font-size: 12px; color: var(--brand-blurple); }
+.swatch {
+  display: flex; flex-direction: column; gap: 6px;
+  flex: 1; min-width: 0;
+}
+.swatch .chip {
+  height: 52px; border-radius: 4px; border: 1px solid var(--border-subtle);
+}
+.swatch .name { font-size: 11px; font-weight: 600; color: var(--fg); }
+.swatch .hex { font-family: var(--font-mono); font-size: 10px; color: var(--fg-muted); }
